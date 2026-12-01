@@ -1,0 +1,35 @@
+name: Deployment dispatch (deploy-service)
+
+on:
+  workflow_dispatch:
+    inputs:
+      repository: { type: string, required: true }
+      ref:        { type: string, required: true }
+      sha:        { type: string, required: true }
+      environment: { type: string, required: true }
+      countries:  { type: string, required: true }
+      deployment_id: { type: string, required: true }
+      owner:      { type: string, required: true }
+      metadata:   { type: string, required: false, default: "{}" }
+      # github-management sends DEPLOY_METADATA on every dispatch; omitting
+      # the declaration makes GitHub reject the run with a 422.
+      DEPLOY_METADATA: { type: string, required: false, default: "{}" }
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    uses: clara-team/clara-gh-workflows/.github/workflows/deploy-service.yaml@feature/jara/AIE-307-gh-workflows-p2
+    with:
+      repository: ${{ inputs.repository }}
+      ref: ${{ inputs.ref }}
+      sha: ${{ inputs.sha }}
+      environment: ${{ inputs.environment }}
+      deployment_id: ${{ inputs.deployment_id }}
+      owner: ${{ inputs.owner }}
+      countries: ${{ inputs.countries }}
+      metadata: ${{ inputs.metadata }}
+      DEPLOY_METADATA: ${{ inputs.DEPLOY_METADATA }}
+    secrets: inherit
