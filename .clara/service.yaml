@@ -1,0 +1,20 @@
+apiVersion: blueprint.clara.io/v1
+kind: Service
+metadata:
+  countries:
+  - br
+  - co
+  - mx
+  domain: techops
+  name: document-management-service-challenge
+  subdomain: techops-backoffice-support
+  team:
+    name: clara-techops-backoffice-support
+spec:
+  data_class: public
+  environments:
+  - preprod
+  - production
+  - staging
+  language: java
+  runtime: openshift
