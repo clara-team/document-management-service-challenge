@@ -5,11 +5,11 @@ metadata:
   - br
   - co
   - mx
-  domain: techops
+  domain: operation-tools
   name: document-management-service-challenge
-  subdomain: techops-backoffice-support
+  subdomain: operation-tools-backoffice
   team:
-    name: clara-techops-backoffice-support
+    name: clara-operation-tools-backoffice
 spec:
   data_class: public
   environments:
