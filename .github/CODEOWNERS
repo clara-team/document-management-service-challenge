@@ -1,5 +1,5 @@
 # These owners will be the default owners for everything in the repo.
-* @clara-team/clara-techops-backoffice-support
+* @clara-team/clara-operation-tools-backoffice
 
 # Github Management team will be owner for everything on .github/ folder
 .github/ @clara-team/github-management
